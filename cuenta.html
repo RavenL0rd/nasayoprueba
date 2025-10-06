@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAIA (My Adaptive IntelligenceAdvisor) | My Account & Recommendations</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Raleway:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+<body>
+
+    <header id="navbar">
+    <div class="logo">MAIA (My Adaptive IntelligenceAdvisor)</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="map.html">View Map</a>
+            <a href="map3d.html">MAP 3D</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="graphics.html">Graphics</a>
+            <a href="recommendations.html">My Recommendations</a>
+            <a href="cuenta.html" class="active">Account</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="profile-section scroll-reveal">
+            <div class="container">
+                <h2 class="title-section text-center char-split">My Personal Space</h2>
+                
+                <div id="register-prompt" style="margin-top:12px; text-align:center;">
+                    <p>Don't have an account? <a href="#" id="open-register">Sign up</a></p>
+                </div>
+
+                <div class="profile-layout-grid">
+                    <div class="dashboard-card profile-card-wide fade-in-left">
+                        <div class="profile-form-column">
+                            <h3 class="panel-title">Profile Information</h3>
+                            <form class="profile-form">
+                                <div class="form-group">
+                                    <label for="name">Username</label>
+                                    <input type="text" id="name" value="JuanPerez" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" value="juan.perez@aeris.com" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label for="location">Preferred location</label>
+                                    <input type="text" id="location" value="Mexico City" readonly>
+                                </div>
+                                <div style="display:flex; justify-content:flex-start; margin-top:8px;">
+                                    <button id="profile-edit-btn" type="button" class="action-button-transparent small-button">Edit</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card profile-card-wide fade-in-right">
+                        <aside class="profile-health-column">
+                            <h3 class="panel-title">Health Settings</h3>
+                            <p class="section-subtitle" style="margin-bottom: 15px;">Provide your health information to receive more accurate and personalized recommendations.</p>
+                                <div class="profile-settings-summary">
+                                <div id="health-summary">
+                                    <p><i class="fas fa-lungs"></i> <strong>Respiratory conditions:</strong> <span id="health-resp">--</span></p>
+                                    <p><i class="fas fa-running"></i> <strong>Physical activity level:</strong> <span id="health-activity">--</span></p>
+                                    <p><i class="fas fa-sun"></i> <strong>Average time outdoors:</strong> <span id="health-outdoor">--</span></p>
+                                    <p><i class="fas fa-clock"></i> <strong>Preferred time for activity:</strong> <span id="health-preftime">--</span></p>
+                                    <p><i class="fas fa-brain"></i> <strong>Environmental sensitivity:</strong> <span id="health-sens">--</span></p>
+                                    <p><i class="fas fa-bell"></i> <strong>Notifications:</strong> <span id="notifications-status">Enabled (Only for Poor AQI)</span></p>
+                                </div>
+                                <div style="margin-top: 12px; display:flex; justify-content:flex-start; gap:8px;">
+                                    <button id="edit-inline-btn" class="action-button-transparent small-button">Edit details</button>
+                                </div>
+                                </div>
+                        </aside>
+                    </div>
+                </div>
+                <div style="margin-top:18px; text-align:center;">
+                    <button id="signout-btn" class="action-button-transparent">Cerrar sesión</button>
+                </div>
+
+                <div id="register-modal" class="modal-overlay">
+                    <div class="modal-content registration-modal">
+                        <button class="modal-close-btn" id="close-register" aria-label="Close">&times;</button>
+                        <div class="modal-body">
+                            <h2 class="modal-day-title">User Registration</h2>
+                            <form id="register-form">
+                            <fieldset style="border:none; padding:0; margin:0 0 1rem 0;">
+                                <legend style="font-weight:700; margin-bottom:8px;">Account details</legend>
+                                <div class="form-group"><label for="reg-name">Full name</label><input id="reg-name" placeholder="e.g. Ana Garcia" required></div>
+                                <div class="form-group"><label for="reg-email">Email</label><input id="reg-email" type="email" placeholder="you@example.com" required></div>
+                                <div class="form-group"><label for="reg-password">Password</label><input id="reg-password" type="password" placeholder="At least 8 characters" required></div>
+                                <div class="form-group"><label for="reg-state">State of residence</label>
+                                    <select id="reg-state" required>
+                                        <option value="">Select a state</option>
+                                    </select>
+                                </div>
+                            </fieldset>
+
+                            <fieldset style="border:none; padding:0; margin:1rem 0 0 0;">
+                                <legend style="font-weight:700; margin-bottom:8px;">Personal health details</legend>
+                                <div class="form-group">
+                                    <label for="reg-resp">Respiratory conditions</label>
+                                    <select id="reg-resp">
+                                        <option value="None">None</option>
+                                        <option>Asthma</option>
+                                        <option>Respiratory allergies</option>
+                                        <option>COPD</option>
+                                        <option>Chronic sinusitis</option>
+                                        <option>Recurrent bronchitis</option>
+                                        <option>Pulmonary fibrosis</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reg-activity">Physical activity level</label>
+                                    <select id="reg-activity">
+                                        <option>Sedentary (I rarely do physical activity)</option>
+                                        <option>Moderate (I walk or do light exercise several times a week)</option>
+                                        <option>Active (I exercise regularly, at least 3 times a week)</option>
+                                        <option>Athlete (I train with intensity or for competitive purposes)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reg-outdoor">Average time outdoors</label>
+                                    <select id="reg-outdoor">
+                                        <option>Less than 1 hour</option>
+                                        <option>1 to 3 hours</option>
+                                        <option>3 to 6 hours</option>
+                                        <option>More than 6 hours</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reg-preftime">Preferred time for activity</label>
+                                    <select id="reg-preftime">
+                                        <option>morning</option>
+                                        <option>afternoon</option>
+                                        <option>evening</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reg-sens">Environmental sensitivity</label>
+                                    <select id="reg-sens">
+                                        <option>Sensitive skin or prone to irritation</option>
+                                        <option>Frequent headaches or migraines</option>
+                                        <option>Fatigue or tiredness from pollution or heat</option>
+                                        <option>I prefer not to specify</option>
+                                    </select>
+                                </div>
+                            </fieldset>
+
+                                <div style="display:flex; gap:12px; justify-content:flex-end; margin-top:18px;">
+                                <button type="button" class="action-button-transparent" id="cancel-register">Cancel</button>
+                                <button type="submit" class="action-button-solid">Save</button>
+                            </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

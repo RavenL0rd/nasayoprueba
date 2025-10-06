@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAIA (My Adaptive IntelligenceAdvisor) | My Recommendations</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Raleway:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="navbar">
+  <div class="logo">MAIA (My Adaptive IntelligenceAdvisor)</div>
+    <nav>
+        <a href="index.html">Home</a>
+      <a href="index.html#mapa">View Map</a>
+      <a href="map3d.html">MAP 3D</a>
+      <a href="notifications.html">Notifications</a>
+      <a href="graphics.html">Graphics</a>
+  <a href="recommendations.html" class="active">My Recommendations</a>
+  <a href="cuenta.html">Account</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-section small-hero">
+      <div class="particle-container" id="particle-container"></div>
+      <div class="hero-content">
+  <h1 class="hero-title">My Recommendations</h1>
+        <p class="hero-subtitle">Discover tips and data to take care of your environment.</p>
+      </div>
+    </section>
+
+    <section class="recommendations-section fade-section">
+  <h2 class="section-title">Impactful Recommendation Cards</h2>
+  <div class="recommendation-cards-grid">
+    <div class="recommendation-card translucent-card card1" onclick="toggleRecCard(this)">
+      <h3 style="color:#111;">Your Breath Tells a Story</h3>
+      <div class="rec-details" style="display:none;">
+        <p class="fact">The average person breathes over 20,000 times a day. Every breath you take carries the quality of the air around you.</p>
+        <p class="recommendation">Make clean air part of your daily routine—check the air quality like you check the weather.</p>
+      </div>
+    </div>
+    <div class="recommendation-card translucent-card card2" onclick="toggleRecCard(this)">
+      <h3 style="color:#111;">Pollution Doesn’t Ask Permission</h3>
+      <div class="rec-details" style="display:none;">
+        <p class="fact">Air pollution enters your body silently, affecting your heart, brain, and even your sleep.</p>
+        <p class="recommendation">Protect yourself by staying informed. Awareness is your first line of defense.</p>
+      </div>
+    </div>
+    <div class="recommendation-card translucent-card card3" onclick="toggleRecCard(this)">
+      <h3 style="color:#111;">Your Choices Shape the Air</h3>
+      <div class="rec-details" style="display:none;">
+        <p class="fact">Choosing to walk, bike, or use public transport just once a week can reduce your carbon footprint by up to 20%.</p>
+        <p class="recommendation">Start small. One less car ride is one step closer to cleaner air.</p>
+      </div>
+    </div>
+    <div class="recommendation-card translucent-card card4" onclick="toggleRecCard(this)">
+      <h3 style="color:#111;">Children Breathe More Than Adults</h3>
+      <div class="rec-details" style="display:none;">
+        <p class="fact">Kids inhale more air per body weight than adults, making them more vulnerable to pollution.</p>
+        <p class="recommendation">Support clean air zones near schools and playgrounds. Their future depends on it.</p>
+      </div>
+    </div>
+    <div class="recommendation-card translucent-card card5" onclick="toggleRecCard(this)">
+      <h3 style="color:#111;">Clean Air Boosts Brain Power</h3>
+      <div class="rec-details" style="display:none;">
+        <p class="fact">Studies show that students perform better in schools with better air quality.</p>
+        <p class="recommendation">Advocate for air monitoring in educational spaces. Learning thrives in clean environments.</p>
+      </div>
+    </div>
+    <div class="recommendation-card translucent-card card6" onclick="toggleRecCard(this)">
+      <h3 style="color:#111;">Air Pollution Is a Silent Inequality</h3>
+      <div class="rec-details" style="display:none;">
+        <p class="fact">Low-income communities are often exposed to higher pollution levels due to proximity to industrial zones.</p>
+        <p class="recommendation">Support environmental justice initiatives. Clean air should be a right, not a privilege.</p>
+      </div>
+    </div>
+  
+  </div>
+      </div>
+    </section>
+
+    <section class="info-panels fade-section">
+     <!-- START PERSONALIZED RECOMMENDATIONS - BEGIN (copy/paste this block into another repo) -->
+  <div class="translucent-panel" id="personal-recommendations">
+    <h2>Personalized Recommendations</h2>
+  <p class="muted">Get recommendations tailored to your health profile and the air quality (AQI).</p>
+
+        <!-- Small meta row: AQI display (populated by script) -->
+        <div class="rec-meta">
+          <div class="rec-aqi">Current AQI: <strong id="current-aqi-value">--</strong> <span id="current-aqi-emoji"></span></div>
+          <div class="rec-location" id="rec-location" style="display:none;"></div>
+        </div>
+
+        <!-- Recommendations will be injected here -->
+        <div id="recommendations-list" class="recommendations-list">
+          <!-- JS injecta tarjetas de recomendación aquí -->
+        </div>
+
+        <!-- If user is not registered, we show a prompt here (script toggles display) -->
+  <div id="register-prompt" class="register-prompt" style="margin-top:12px;">
+          <p>If you don't have an account yet, create one to receive personalized recommendations and track your health.</p>
+          <!-- Use an anchor styled as a button so navigation works without extra JS -->
+          <a id="open-register-cta" class="action-button-solid" href="cuenta.html">Create account</a>
+        </div>
+      </div>
+      <!-- END PERSONALIZED RECOMMENDATIONS -->
+
+    <div class="dashboard-card chatbot-card">
+        <h3 class="panel-title chatbot-header" id="chat-title">AQI Assistant <i class="fas fa-robot"></i></h3>
+
+        <div id="aqi-dual-display" style="display:none; margin-bottom: 20px;">
+          <div class="aqi-display-grid">
+        <div id="aqi-actual-card" class="aqi-card">
+          <p class="aqi-label">AQI TODAY</p>
+                  <div id="aqi-actual-value" class="aqi-value">--</div>
+                  <div id="aqi-actual-category" class="aqi-category">--</div>
+              </div>
+              <div id="aqi-forecast-card" class="aqi-card">
+          <p class="aqi-label">AQI TOMORROW</p>
+                  <div id="aqi-forecast-value" class="aqi-value">--</div>
+                  <div id="aqi-forecast-category" class="aqi-category">--</div>
+              </div>
+          </div>
+          <p id="dominant-pollutant" class="dominant-pollutant-text">Dominant Pollutant: <span style="font-weight: 600;">--</span></p>
+        </div>
+
+        <div id="chat-status-area">
+            </div>
+
+        <div class="chat-window" id="chat-window" style="display:none;">
+          </div>
+
+        <form id="chat-input-form" class="chat-input-area" style="display:none;">
+          <input type="text" id="chat-input" placeholder="Write your question or comment..." maxlength="150" autocomplete="off">
+          <button type="submit" id="send-btn" class="action-button-solid" disabled>
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+
+      <style>
+        /* Estilos CSS mínimos para el nuevo display dual */
+        .aqi-display-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: center; }
+        .aqi-card { padding: 12px; border-radius: 8px; color: white; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .aqi-label { font-size: 0.75rem; font-weight: 700; opacity: 0.9; }
+        .aqi-value { font-size: 2rem; font-weight: 800; margin-top: 4px; }
+        .aqi-category { font-size: 0.9rem; font-weight: 500; }
+        .dominant-pollutant-text { margin-top: 8px; font-size: 0.9rem; text-align: center; color: var(--color-muted); }
+        /* Clases de color (se poblarán por JS, pero usamos las variables globales de AQI) */
+        .aqi-color-good { background: var(--aqi-good); }
+        .aqi-color-moderate { background: var(--aqi-moderate); }
+        .aqi-color-sensitive { background: var(--aqi-unhealthy-sensitive); }
+        .aqi-color-unhealthy { background: var(--aqi-unhealthy); }
+        .aqi-color-very-unhealthy { background: var(--aqi-very-unhealthy); }
+        .aqi-color-hazardous { background: var(--aqi-hazardous); }
+
+        .loader { border-top-color: var(--color-primary); border-width: 4px; border-style: solid; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 20px auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+      </style>  
+    </section>
+  </main>
+
+  <footer class="footer">
+  <p>© 2025 MAIA (My Adaptive IntelligenceAdvisor) — All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
